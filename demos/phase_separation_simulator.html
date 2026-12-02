@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二维相分离实验室 · Cahn–Hilliard</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#09111e;color:#e9f1fb}*{box-sizing:border-box}body{margin:0;padding:22px;background:radial-gradient(ellipse at 30% -20%,#173555 0%,#09111e 58%);min-height:100vh}.app{max-width:1250px;margin:auto}.eyebrow{font-size:11px;letter-spacing:.19em;font-weight:750;color:#70c9d1;text-transform:uppercase}h1{font-size:clamp(25px,4vw,39px);letter-spacing:-.045em;margin:8px 0 6px;font-weight:750}.subtitle{color:#98aec5;font-size:13px;margin:0 0 18px;line-height:1.6}.layout{display:grid;grid-template-columns:minmax(320px,1.05fr) minmax(310px,.95fr);gap:14px}.panel{border:1px solid #263d54;background:linear-gradient(145deg,#111f30,#0b1727);border-radius:16px;padding:16px;box-shadow:0 10px 28px #0003}.panel-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}.panel-title{font-size:14px;font-weight:700}.muted{font-size:11px;color:#84a0ba}.pill{border:1px solid #28526b;background:#122c3f;color:#8bd9e0;border-radius:30px;font-size:11px;padding:5px 9px;white-space:nowrap}.morph-wrap{aspect-ratio:1;max-height:510px;border-radius:10px;overflow:hidden;border:1px solid #2b4459;position:relative;background:#11293d}.morph-wrap canvas{width:100%;height:100%;display:block;image-rendering:auto}.corner{position:absolute;left:13px;top:11px;background:#071626ad;border:1px solid #2b465d;border-radius:6px;color:#c8e6e9;font-size:10px;padding:6px 9px;pointer-events:none}.colorbar{display:flex;align-items:center;gap:8px;margin-top:12px;color:#a9bbcf;font-size:11px}.ramp{flex:1;height:8px;border-radius:10px;background:linear-gradient(90deg,#102741,#246b92,#5fc5b6,#e4df9f,#f2a75b)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{border:1px solid #253950;background:#0b1828;border-radius:10px;padding:10px}.stat-label{font-size:10px;color:#86a2b9}.stat-value{margin-top:5px;font-size:17px;font-variant-numeric:tabular-nums;font-weight:680;letter-spacing:-.02em}.charts{display:grid;gap:14px}.chartbox{border:1px solid #263d54;background:#0c1929;border-radius:11px;padding:8px 10px 2px}.chart-head{font-size:12px;color:#c5d6e8;font-weight:650;padding:4px 3px 0}.chartbox canvas{display:block;width:100%;height:206px}.chart-foot{display:flex;align-items:center;gap:13px;color:#88a4ba;font-size:10px;margin:1px 3px 8px;flex-wrap:wrap}.key{display:inline-block;height:7px;width:15px;border-radius:7px;margin-right:4px;vertical-align:1px}.controls{margin-top:14px}.control-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.control{min-width:0}.control-head{display:flex;justify-content:space-between;align-items:center;gap:3px;margin-bottom:10px}.control-head label{font-size:12px;color:#d8e6f5}.readout{color:#81e0d7;font-weight:750;font-size:13px;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#65d2cb;cursor:pointer;margin:0}.range-labels{display:flex;justify-content:space-between;color:#69859f;font-size:10px;margin-top:7px}.buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.btn{background:#172b40;border:1px solid #34516b;padding:10px 14px;color:#daecfb;font-size:12px;border-radius:9px;cursor:pointer;font-weight:700;transition:background .2s}.btn:hover{background:#24415a}.btn.primary{background:#4bbdb5;border-color:#5dd6cd;color:#062026}.btn.primary:hover{background:#71dacf}.note{padding:13px 15px;border:1px solid #263e54;background:#101e30;border-radius:12px;margin-top:14px;color:#a1b7cb;font-size:12px;line-height:1.7}.note strong{color:#c7e9eb}.legendline{display:flex;gap:14px;align-items:center}.hint{margin-top:9px;color:#7f9bae;font-size:11px}.foot{color:#607f99;text-align:center;font-size:11px;margin-top:16px}@media(max-width:900px){.layout{grid-template-columns:1fr}.charts{grid-template-columns:repeat(2,minmax(0,1fr))}.chartbox canvas{height:192px}}@media(max-width:650px){body{padding:11px}.panel{padding:12px}.control-grid{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}.chartbox canvas{height:190px}.stat-value{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="app"><nav style="margin-bottom:14px"><a href="../profile.html" style="color:#bfe9d1">进入个人主页 · Academic profile</a></nav>
+  <div class="eyebrow">INTERACTIVE LAB / SOFT MATTER</div>
+  <h1>二维相分离实验室</h1>
+  <p class="subtitle">周期性边界条件 · Flory–Huggins 自由能 + Cahn–Hilliard 守恒动力学 · 64 × 64 Fourier spectral grid</p>
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-heading"><div class="panel-title">浓度场 · φ(x, y)</div><div class="pill" id="status">● 运行中</div></div>
+      <div class="morph-wrap"><canvas id="morph" width="512" height="512" aria-label="二维浓度场"></canvas><div class="corner">PBC · 64 × 64</div></div>
+      <div class="colorbar"><span>稀相 0</span><div class="ramp"></div><span>1 浓相</span></div>
+      <div class="stats"><div class="stat"><div class="stat-label">模拟时间 t</div><div class="stat-value" id="clock">0.0</div></div><div class="stat"><div class="stat-label">平均浓度 ⟨φ⟩</div><div class="stat-value" id="avg">0.500</div></div><div class="stat"><div class="stat-label">空间方差 σ²</div><div class="stat-value" id="var">0.0000</div></div></div>
+    </section>
+    <section class="charts">
+      <div class="panel"><div class="panel-heading"><div class="panel-title">局域自由能密度 f(φ)</div><div class="muted">均匀混合假设</div></div><div class="chartbox"><div class="chart-head">Flory–Huggins 双阱结构</div><canvas id="curve" width="650" height="340" aria-label="自由能密度曲线"></canvas><div class="chart-foot"><span><i class="key" style="background:#65d4d3"></i>f(φ)</span><span><i class="key" style="background:#edae6c"></i>平均浓度</span><span><i class="key" style="background:#a29ae9"></i>Spinodal</span></div></div></div>
+      <div class="panel"><div class="panel-heading"><div class="panel-title">总自由能演化 F(t) / A</div><div class="muted">含梯度界面能</div></div><div class="chartbox"><div class="chart-head">随时间的弛豫轨迹</div><canvas id="energy" width="650" height="340" aria-label="总自由能随时间演化"></canvas><div class="chart-foot"><span><i class="key" style="background:#efb776"></i>F/A</span><span id="energyTxt">初始状态</span></div></div></div>
+    </section>
+  </div>
+  <section class="panel controls">
+    <div class="panel-heading"><div class="panel-title">实验控制台</div><div class="muted">χ &gt; 2 时，均匀 φ=0.5 进入非凸区</div></div>
+    <div class="control-grid">
+      <div class="control"><div class="control-head"><label for="chi">相互作用参数 χ</label><span class="readout" id="chiV">2.80</span></div><input id="chi" type="range" min="1.5" max="4" step="0.05" value="2.8"><div class="range-labels"><span>1.5</span><span>4.0</span></div></div>
+      <div class="control"><div class="control-head"><label for="kappa">梯度能系数 κ</label><span class="readout" id="kappaV">0.55</span></div><input id="kappa" type="range" min="0.05" max="2.5" step="0.05" value="0.55"><div class="range-labels"><span>0.05</span><span>2.50</span></div></div>
+      <div class="control"><div class="control-head"><label for="mean">平均浓度 φ̄</label><span class="readout" id="meanV">0.50</span></div><input id="mean" type="range" min="0.15" max="0.85" step="0.01" value="0.50"><div class="range-labels"><span>0.15</span><span>0.85</span></div></div>
+      <div class="control"><div class="control-head"><label for="speed">演化速度</label><span class="readout" id="speedV">4 步/帧</span></div><input id="speed" type="range" min="1" max="12" step="1" value="4"><div class="range-labels"><span>慢</span><span>快</span></div></div>
+    </div>
+    <div class="buttons"><button class="btn primary" id="toggle">⏸ 暂停演化</button><button class="btn" id="step">⏭ 单步 × 10</button><button class="btn" id="reset">↺ 重置随机初态</button><button class="btn" id="demo">◈ 富集液滴 / 自旋分解</button></div>
+    <div class="hint">修改 χ / κ 会作用于当前形貌；修改平均浓度会重新初始化体系；切换按钮会在低平均浓度下放入富集液滴种子。更改 χ/κ 会改变自由能泛函，能量曲线可能发生跳变。演化时间为无量纲时间。</div>
+  </section>
+  <div class="note"><strong>模型：</strong> f(φ) = φ lnφ + (1−φ)ln(1−φ) + χφ(1−φ)；F = ∫[f(φ) + κ|∇φ|²/2] dA；∂ₜφ = M∇²[f′(φ) − κ∇²φ]，取 M = 1。二维周期边界条件，使用半隐式 Fourier 伪谱法。<strong>解读：</strong> 对称混合物的临界点在 χ = 2、φ = 0.5；只有平均浓度落在 spinodal 区间时，小幅随机涨落才会自发放大。图中紫线标示 spinodal，黄线标示平均浓度。此模拟为教学数值模型，未包含热噪声、流体力学或成核活化过程。</div>
+  <div class="foot">Self-contained simulation · 本地运行，无需联网 · 双击 HTML 即可打开</div>
+</div>
+<script>
+(() => {
+'use strict';
+const N=64, N2=N*N, h=1, dt=0.16, S=10, M=1, EPS=0.00015;
+const $=id=>document.getElementById(id);
+const morph=$('morph'), cm=morph.getContext('2d');
+const imgC=document.createElement('canvas');imgC.width=N;imgC.height=N;
+const imgCtx=imgC.getContext('2d'),pixels=imgCtx.createImageData(N,N);
+const cctx=$('curve').getContext('2d'),ectx=$('energy').getContext('2d');
+let chi=2.8,kappa=0.55,mean=0.5,speed=4,running=true,steps=0,field=new Float64Array(N2),history=[],lastFrame=0,activity=0;
+let phir=new Float64Array(N2),phii=new Float64Array(N2),mur=new Float64Array(N2),mui=new Float64Array(N2);
+const wave=new Float64Array(N2);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let p=x<=N/2?x:x-N,q=y<=N/2?y:y-N;wave[y*N+x]=(2*Math.PI/N)**2*(p*p+q*q)}
+function fft1(re,im,start,stride,inverse){let j=0;for(let i=1;i<N;i++){let bit=N>>1;while(j&bit){j^=bit;bit>>=1}j^=bit;if(i<j){let a=start+i*stride,b=start+j*stride,t=re[a];re[a]=re[b];re[b]=t;t=im[a];im[a]=im[b];im[b]=t}}
+for(let len=2;len<=N;len<<=1){let ang=(inverse?2:-2)*Math.PI/len,wr0=Math.cos(ang),wi0=Math.sin(ang);for(let p=0;p<N;p+=len){let wr=1,wi=0;for(let j=0;j<len/2;j++){let a=start+(p+j)*stride,b=start+(p+j+len/2)*stride,tr=wr*re[b]-wi*im[b],ti=wr*im[b]+wi*re[b];re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti;let z=wr*wr0-wi*wi0;wi=wr*wi0+wi*wr0;wr=z}}}
+if(inverse){for(let i=0;i<N;i++){let k=start+i*stride;re[k]/=N;im[k]/=N}}}
+function fft2(re,im,inverse){for(let y=0;y<N;y++)fft1(re,im,y*N,1,inverse);for(let x=0;x<N;x++)fft1(re,im,x,N,inverse)}
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function localf(p){p=clamp(p,EPS,1-EPS);return p*Math.log(p)+(1-p)*Math.log(1-p)+chi*p*(1-p)}
+function chemical(p){p=clamp(p,EPS,1-EPS);return Math.log(p/(1-p))+chi*(1-2*p)}
+function projectMass(){// Bounded mass-conserving shift; only relevant for transient Gibbs overshoots.
+ let sum=0,min=1e12,max=-1e12;for(let i=0;i<N2;i++){sum+=field[i];min=Math.min(min,field[i]);max=Math.max(max,field[i])}
+ if(min>=EPS&&max<=1-EPS&&Math.abs(sum/N2-mean)<1e-8)return;
+ let lo=-2,hi=2;for(let b=0;b<38;b++){let mid=(lo+hi)/2,s=0;for(let i=0;i<N2;i++)s+=clamp(field[i]+mid,EPS,1-EPS);if(s/N2<mean)lo=mid;else hi=mid}let off=(lo+hi)/2;for(let i=0;i<N2;i++)field[i]=clamp(field[i]+off,EPS,1-EPS)
+}
+function advance(){for(let i=0;i<N2;i++){phir[i]=field[i];phii[i]=0;mur[i]=chemical(field[i]);mui[i]=0}
+fft2(phir,phii,false);fft2(mur,mui,false);
+for(let i=0;i<N2;i++){let k2=wave[i],den=1+dt*M*(S*k2+kappa*k2*k2),a=dt*M*k2;phir[i]=(phir[i]*(1+a*S)-a*mur[i])/den;phii[i]=(phii[i]*(1+a*S)-a*mui[i])/den}
+fft2(phir,phii,true);for(let i=0;i<N2;i++)field[i]=phir[i];projectMass();steps++}
+function energy(){let e=0,v=0,av=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){let i=y*N+x,p=field[i],dx=field[y*N+((x+1)%N)]-p,dy=field[((y+1)%N)*N+x]-p;e+=localf(p)+.5*kappa*(dx*dx+dy*dy);av+=p}av/=N2;for(let i=0;i<N2;i++)v+=(field[i]-av)**2;return {e:e/N2,av,v:v/N2}}
+function startState(mode){steps=0;history=[];let arr=new Float64Array(N2);let s=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){let i=y*N+x,z=(Math.random()-.5)*.10;if(mode==='droplet'){let dx=x-N/2,dy=y-N/2;z+=Math.exp(-(dx*dx+dy*dy)/60)*0.80}arr[i]=z;s+=z}s/=N2;for(let i=0;i<N2;i++)field[i]=clamp(mean+arr[i]-s,EPS,1-EPS);projectMass();history.push({t:0,f:energy().e});draw()}
+function color(p){const ramp=[[12,40,66],[34,101,142],[82,188,175],[218,226,162],[246,164,82]];let u=clamp(p,0,1)*4,i=Math.min(3,Math.floor(u)),t=u-i,a=ramp[i],b=ramp[i+1];return [Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)]}
+function drawMorph(){for(let i=0;i<N2;i++){let rgb=color(field[i]),j=i*4;pixels.data[j]=rgb[0];pixels.data[j+1]=rgb[1];pixels.data[j+2]=rgb[2];pixels.data[j+3]=255}imgCtx.putImageData(pixels,0,0);cm.clearRect(0,0,512,512);cm.imageSmoothingEnabled=true;cm.imageSmoothingQuality='high';cm.drawImage(imgC,0,0,512,512)}
+function axis(ctx,w,h,left,right,top,bottom,xMin,xMax,yMin,yMax,xTicks,yTicks,xFmt,yFmt){const xval=x=>left+(x-xMin)/(xMax-xMin)*(w-left-right), yval=y=>h-bottom-(y-yMin)/(yMax-yMin)*(h-top-bottom);ctx.strokeStyle='#274055';ctx.lineWidth=1;ctx.fillStyle='#849ab3';ctx.font='15px Segoe UI, Arial';ctx.textAlign='center';for(let j=0;j<=xTicks;j++){let v=xMin+(xMax-xMin)*j/xTicks,x=xval(v);ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,h-bottom);ctx.stroke();ctx.fillText(xFmt(v),x,h-bottom+24)}ctx.textAlign='right';for(let j=0;j<=yTicks;j++){let v=yMin+(yMax-yMin)*j/yTicks,y=yval(v);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillText(yFmt(v),left-9,y+5)}ctx.strokeStyle='#59748a';ctx.strokeRect(left,top,w-left-right,h-top-bottom);return {xval,yval}}
+function drawCurve(){let ctx=cctx,w=650,h=340;ctx.clearRect(0,0,w,h);const vals=[];for(let i=0;i<=300;i++)vals.push(localf(.001+.998*i/300));let ymin=Math.min(...vals),ymax=Math.max(...vals),pad=(ymax-ymin)*.19+.015;ymin-=pad;ymax+=pad;
+let {xval,yval}=axis(ctx,w,h,74,20,18,50,0,1,ymin,ymax,5,4,v=>v.toFixed(1),v=>v.toFixed(2));ctx.lineWidth=3.2;ctx.strokeStyle='#67d4d4';ctx.beginPath();for(let i=0;i<=300;i++){let x=xval(.001+.998*i/300),y=yval(vals[i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+if(chi>2){let d=Math.sqrt(1-2/chi),spin=[(1-d)/2,(1+d)/2];ctx.strokeStyle='#a69bea';ctx.setLineDash([6,5]);ctx.lineWidth=1.5;for(let p of spin){ctx.beginPath();ctx.moveTo(xval(p),18);ctx.lineTo(xval(p),h-50);ctx.stroke()}ctx.setLineDash([]);
+// Binodal via chemical-potential root on the left side.
+let lo=1e-10,hi=(1-d)/2;for(let t=0;t<60;t++){let mid=(lo+hi)*.5;if(chemical(mid)<0)lo=mid;else hi=mid}let bin=(lo+hi)*.5;ctx.strokeStyle='#688c76';ctx.setLineDash([3,8]);for(let p of [bin,1-bin]){ctx.beginPath();ctx.moveTo(xval(p),18);ctx.lineTo(xval(p),h-50);ctx.stroke()}ctx.setLineDash([])}
+ctx.strokeStyle='#f2b572';ctx.setLineDash([8,5]);ctx.beginPath();ctx.moveTo(xval(mean),18);ctx.lineTo(xval(mean),h-50);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#f2b572';ctx.beginPath();ctx.arc(xval(mean),yval(localf(mean)),6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#8fa9ba';ctx.textAlign='right';ctx.font='15px Segoe UI, Arial';ctx.fillText('φ',w-18,h-12)}
+function drawEnergy(){let ctx=ectx,w=650,h=340;ctx.clearRect(0,0,w,h);let data=history.length?history:[{t:0,f:energy().e}],tmax=Math.max(1,data[data.length-1].t),vals=data.map(x=>x.f),ymin=Math.min(...vals),ymax=Math.max(...vals),span=ymax-ymin,pad=Math.max(.00015,span*.2);ymin-=pad;ymax+=pad;let {xval,yval}=axis(ctx,w,h,88,20,18,50,0,tmax,ymin,ymax,4,4,v=>v.toFixed(tmax<10?1:0),v=>v.toFixed(3));ctx.strokeStyle='#f4b875';ctx.lineWidth=3;ctx.beginPath();data.forEach((d,i)=>{let x=xval(d.t),y=yval(d.f);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();let last=data[data.length-1];ctx.fillStyle='#f4b875';ctx.beginPath();ctx.arc(xval(last.t),yval(last.f),4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#8fa9ba';ctx.textAlign='right';ctx.font='15px Segoe UI, Arial';ctx.fillText('t',w-18,h-12);$('energyTxt').textContent='当前 F/A = '+last.f.toFixed(5)}
+function draw(){let state=energy();$('clock').textContent=(steps*dt).toFixed(1);$('avg').textContent=state.av.toFixed(3);$('var').textContent=state.v.toFixed(4);drawMorph();drawCurve();drawEnergy()}
+function collect(){let e=energy().e;history.push({t:steps*dt,f:e});if(history.length>400){history=history.filter((_,i)=>i%2===0)}}
+function loop(ts){requestAnimationFrame(loop);if(!running||!document.visibilityState||document.visibilityState==='hidden')return;if(ts-lastFrame<33)return;lastFrame=ts;for(let j=0;j<speed;j++)advance();collect();draw()}
+$('toggle').onclick=()=>{running=!running;$('toggle').textContent=running?'⏸ 暂停演化':'▶ 继续演化';$('status').textContent=running?'● 运行中':'Ⅱ 已暂停'};
+$('step').onclick=()=>{running=false;$('toggle').textContent='▶ 继续演化';$('status').textContent='Ⅱ 已暂停';for(let j=0;j<10;j++)advance();collect();draw()};
+$('reset').onclick=()=>startState('random');$('demo').onclick=()=>{mean=mean===.5?.18:.5;$('mean').value=mean;$('meanV').textContent=mean.toFixed(2);startState(mean===.18?'droplet':'random')};
+$('chi').oninput=e=>{chi=+e.target.value;$('chiV').textContent=chi.toFixed(2);history.push({t:steps*dt,f:energy().e});draw()};
+$('kappa').oninput=e=>{kappa=+e.target.value;$('kappaV').textContent=kappa.toFixed(2);history.push({t:steps*dt,f:energy().e});draw()};
+$('mean').oninput=e=>{mean=+e.target.value;$('meanV').textContent=mean.toFixed(2);startState('random')};
+$('speed').oninput=e=>{speed=+e.target.value;$('speedV').textContent=speed+' 步/帧'};
+startState('random');requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
