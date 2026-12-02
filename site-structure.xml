@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<website owner="Siqi Wang">
+  <page path="index.html" lang="en" title="Invitation and phase-field animation">
+    <link href="profile.html" />
+    <link href="demos/phase_separation_simulator.html" />
+    <interaction trigger="Start the experiment" destination="profile.html">Play the phase-field sequence, then navigate to the profile. Visitors can also scrub frames or skip directly to the profile.</interaction>
+  </page>
+  <page path="profile.html" lang="en" title="Academic profile">
+    <section id="about">
+      <subtitle>Undergraduate in Physical Chemistry · University of Science and Technology of China</subtitle>
+      <intro>I study how molecular interactions shape the collective behavior of soft and living matter. At EPFL, I modeled how ATP consumption affects substrate binding by Hsp70. For my undergraduate thesis at USTC, I use phase-field simulations to study how gelation and fibrillation affect droplet fusion.</intro>
+    </section>
+    <section id="research">
+      <project institution="EPFL" advisor="Paolo De Los Rios">
+        <title>ATP-Driven Substrate Binding by Hsp70</title>
+        <summary>I analyzed steady-state binding and cycle currents in a four-state kinetic model of Hsp70. I then used a one-dimensional lattice gas to study how binding and substrate attraction affect the spatial distribution of substrates.</summary>
+      </project>
+      <project institution="USTC" role="Undergraduate thesis researcher">
+        <title>Droplet Fusion During Gelation and Fibrillation</title>
+        <summary>I track the neck that forms when two droplets meet in phase-field simulations. Structural feedback slows neck growth, and the mean structure content and mobility alone do not explain how the interface evolves.</summary>
+        <relatedDemo href="demos/phase_separation_simulator.html">Explore the underlying phase-separation model (中文)</relatedDemo>
+      </project>
+      <project institution="USTC" advisor="Jie Zhang" role="Project leader">
+        <title>Computational Design of Near-Infrared Fluorescent Proteins</title>
+        <summary>I led the computational design of proteins that bind a near-infrared chromophore. Across two sets of 800 designs each, adding a symmetry constraint increased the fraction passing computational screening from about 11% to 23%.</summary>
+      </project>
+      <training institution="Westlake University" advisor="Bing Gu">I used PySCF to calculate electronic energies and construct a molecular potential-energy curve.</training>
+    </section>
+    <section id="interactive-demo">
+      <title>Two-Dimensional Phase Separation</title>
+      <summary>How does a nearly uniform mixture develop domains? Adjust the interaction strength, gradient energy coefficient, and mean composition to follow the concentration field and free energy over time.</summary>
+    </section>
+    <section id="education">
+      <education institution="University of Science and Technology of China">Undergraduate in Physical Chemistry, School of Chemistry and Materials Science. Minor in Precision Intelligent Chemistry (AI for Chemistry).</education>
+      <teaching course="Analytical Chemistry I" dates="Sep 2025 – Feb 2026">As a teaching assistant for a class of 65, I graded problem sets and wrote individual feedback on incorrect answers.</teaching>
+    </section>
+    <section id="honors">
+      <honor year="2026">Outstanding Project, National Undergraduate Innovation Training Program</honor>
+      <honor year="2025">Jiaxi Lu Elite Scholarship, Category A (Top 2%)</honor>
+    </section>
+    <section id="skills" />
+    <section id="contact" />
+    <link href="#research" />
+    <link href="index.html" />
+    <link href="#education" />
+    <link href="mailto:peking_wsq@mail.ustc.edu.cn" />
+    <link href="mailto:peking_wsq@mail.ustc.edu.cn?subject=Academic%20CV%20request" />
+    <link href="demos/phase_separation_simulator.html" />
+  </page>
+  <page path="demos/phase_separation_simulator.html" lang="zh-CN" title="Interactive simulator">
+    <link href="../profile.html" />
+    <description>在二维周期网格上，用 Flory–Huggins 自由能和 Cahn–Hilliard 动力学演示混合物的相分离。</description>
+    <controls>
+      <slider id="chi" min="1.5" max="4" step="0.05" default="2.8">相互作用参数 χ</slider>
+      <slider id="kappa" min="0.05" max="2.5" step="0.05" default="0.55">梯度能系数 κ</slider>
+      <slider id="mean" min="0.15" max="0.85" step="0.01" default="0.50">平均浓度 φ̄</slider>
+      <slider id="speed" min="1" max="12" step="1" default="4">每帧演化步数</slider>
+      <button id="toggle">暂停或继续演化</button>
+      <button id="step">前进 10 个时间步</button>
+      <button id="reset">重置随机初态</button>
+      <button id="demo">切换富集液滴与自旋分解初态</button>
+    </controls>
+    <figures>
+      <canvas id="morph">二维浓度场 φ(x,y)</canvas>
+      <canvas id="curve">局域自由能密度 f(φ)</canvas>
+      <canvas id="energy">随时间变化的单位面积自由能 F(t)/A</canvas>
+    </figures>
+  </page>
+</website>
